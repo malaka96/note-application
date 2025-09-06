@@ -1,9 +1,17 @@
 import express from "express";
 //const express = require("express");
 import notesRoutes from "./routes/notesRoutes.js";
+import { connectDB } from "./config/db.js";
+import dotenv from "dotenv";
+
+dotenv.config();
 
 const app = express();
+const PORT = process.env.PORT || 5001;
 
+connectDB();
+
+app.use(express.json());
 app.use("/api/notes", notesRoutes);
 
 // app.get("/api/notes", (req,res) => {
@@ -22,6 +30,9 @@ app.use("/api/notes", notesRoutes);
 //     res.status(200).json({message: "Note deleted successfully"});
 // });
 
-app.listen(5001, () =>{
-    console.log("Server start on PORT 5001")
+app.listen(PORT, () =>{
+    console.log("Server start on PORT ", PORT);
 });
+
+
+// mongodb+srv://madhubhashana655_db_user:RBsCZIOiJC5jp5XA@cluster0.bmjdkv8.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
