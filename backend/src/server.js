@@ -34,5 +34,3 @@ app.listen(PORT, () =>{
     console.log("Server start on PORT ", PORT);
 });
 
-
-// mongodb+srv://madhubhashana655_db_user:RBsCZIOiJC5jp5XA@cluster0.bmjdkv8.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
